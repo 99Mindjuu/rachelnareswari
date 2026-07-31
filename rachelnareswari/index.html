@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Girlfriend Day ❤️</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100%;
+      background: linear-gradient(to bottom, #ff9a9e, #fecfef);
+      overflow: hidden;
+    }
+
+    .screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      height: 100%;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hidden { display: none; }
+
+    h1 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #fff;
+      line-height: 1.7;
+      margin: 15px 0;
+    }
+
+    button {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 1rem;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0px 6px 20px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      background: #e63956;
+      transform: scale(1.05);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 20px;
+      max-width: 400px;
+      box-shadow: 0px 6px 20px rgba(0,0,0,0.3);
+      margin: 20px auto;
+    }
+
+    .photo-frame img {
+      width: 40%;
+      height: 10%;
+      border-radius: 15px;
+    }
+
+    .heart {
+      color: red;
+      font-size: 2rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      background: transparent;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .stars span {
+      position: absolute;
+      display: block;
+      width: 2px;
+      height: 2px;
+      background: white;
+      animation: twinkle 3s infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  
+  <div class="screen" id="welcome-screen">
+    <h1>To My Love.. Rachel Nareswari Patera 🤍</h1>
+    <p>I have something special to u </p>
+    <button onclick="nextScreen()">Klik disini bby 🌸</button>
+  </div>
+
+  
+  <div class="screen hidden" id="message-screen">
+    <div class="card" id="message-content"></div>
+    <button id="next-btn" onclick="nextMessage()">Lanjut ➝</button>
+  </div>
+
+  
+  <audio id="bg-music" loop>
+    <source src="ily.mp3" type="audio/mp3">
+    Browsermu tidak mendukung audio.
+  </audio>
+
+  <script>
+    const messages = [
+      {
+        text: `
+          <h1>Happy Girlfriend Day 🤍</h1>
+          <div class="photo-frame">
+            <img src="zz.gif" alt="Foto Kita 1">
+          </div>
+          <p>baby.. , thankyou for being in my life. 
+          thank you for being my safe place, my biggest supporter, and the reason so many ordinary days become my favorite memories.
+           every laugh, every conversation, every little moment with u means more than words can say.</p>
+        `
+      },
+      {
+        text: `
+          <h1>Thank you for coming into my life 🥰</h1>
+          <div class="photo-frame">
+            <img src="zz2.jpeg" alt="Foto Kita 2">
+          </div>
+          <p>so grateful to have u in my life. i hope today reminds u of how much u mean to me. thank you for always being by my side, for understanding me, 
+            and for making even the simplest days feel special. i just want u to know that u'r so loved not only today, but every single day.
+</p>
+        `
+      },
+      {
+        text: `
+          <h1>Memories. 🤍</h1>
+          <div class="photo-frame">
+            <img src="zz3.jpeg" alt="Foto Kita 3">
+          </div>
+          <p>the little moments we share always feel warmer when im with u. every time we're together, i find myself wishing time would slow down.
+           that's why i love capturing every moment with u. Even the smallest moments become precious memories that i'll always treasure.</p>
+        `
+      },
+      {
+        text: `
+          <h1>Wish.. 🥰</h1>
+          <div class="photo-frame">
+            <img src="zz4.jpeg" alt="Foto Kita 4">
+          </div>
+          <p>no matter what life brings our way, 
+          i hope we keep holding on to each other and never lose the love that brought us together. i cant wait to see what the future has in store for us, because as long as Im with u, I know it will be worth it.
+          I LOVE YOU SO MUCH AND MUCH BBY..</p>
+          <p class="heart">🤍🤍🤍</p>
+        `
+      }
+    ];
+
+    let currentMessage = 0;
+
+    function nextScreen() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('message-screen').classList.remove('hidden');
+      document.getElementById('bg-music').play();
+      showMessage(0);
+      createStars();
+    }
+
+    function showMessage(index) {
+      document.getElementById('message-content').innerHTML = messages[index].text;
+    }
+
+    function nextMessage() {
+      currentMessage++;
+      if (currentMessage < messages.length) {
+        showMessage(currentMessage);
+      } else {
+        document.getElementById('next-btn').style.display = 'none';
+      }
+    }
+
+    function createStars() {
+      const starsContainer = document.querySelector('.stars');
+      for(let i = 0; i < 80; i++) {
+        const star = document.createElement('span');
+        star.style.top = Math.random() * window.innerHeight + 'px';
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        starsContainer.appendChild(star);
+      }
+    }
+  </script>
+</body>
+</html>
